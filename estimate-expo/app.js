@@ -339,8 +339,6 @@ const SAU_STEPS = [
   { id: 'sau_mat',      title: '木材選択' },
   { id: 'sau_glass',    title: 'ガラス設定' },
   { id: 'sau_tile',     title: '壁面タイル' },
-  { id: 'sau_bench',    title: 'ベンチ' },
-  { id: 'sau_backrest', title: '背もたれ' },
   { id: 'sau_roof',     title: '屋外防水屋根' },
   { id: 'sau_func',     title: '機能オプション' },
   { id: 'estimate',     title: '見積もり結果' },
