@@ -187,12 +187,8 @@ const SAU_STOVES = [
 ];
 
 const FUNC_OPTIONS = [
-  { name: 'タッチパネルコントローラー', price: 15000 },
-  { name: 'オゾン発生器',               price: 100000 },
-  { name: 'ダウンライト',               price: 6000 },
-  { name: 'スピーカー（BT）',           price: 14500 },
-  { name: 'LEDファイバーライト',         price: 65000 },
-  { name: 'LEDスリムライン',            price: 15000 },
+  { name: '天井ファイバーライト', price: 65000 },
+  { name: '背面スリムライン',     price: 15000 },
 ];
 
 const SAU_ACCESSORIES = [
