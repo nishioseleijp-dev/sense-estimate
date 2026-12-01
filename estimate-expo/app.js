@@ -338,8 +338,8 @@ const SAU_STEPS = [
   { id: 'sau_dim',      title: '寸法入力' },
   { id: 'sau_mat',      title: '木材選択' },
   { id: 'sau_glass',    title: 'ガラス設定' },
-  { id: 'sau_roof',     title: '屋外防水屋根' },
   { id: 'sau_func',     title: '機能オプション・壁面タイル' },
+  { id: 'sau_roof',     title: '屋外防水屋根' },
   { id: 'estimate',     title: '見積もり結果' },
 ];
 
@@ -1788,7 +1788,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-5</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-6</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=4" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=4';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
