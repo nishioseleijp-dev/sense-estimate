@@ -343,7 +343,6 @@ const SAU_STEPS = [
   { id: 'sau_backrest', title: '背もたれ' },
   { id: 'sau_roof',     title: '屋外防水屋根' },
   { id: 'sau_func',     title: '機能オプション' },
-  { id: 'sau_acc',      title: 'オプションパーツ' },
   { id: 'estimate',     title: '見積もり結果' },
 ];
 
