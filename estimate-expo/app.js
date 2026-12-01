@@ -396,7 +396,7 @@ function currentStepId() {
 // HELPERS
 // ============================================================
 
-const fmt = n => '¥' + Math.round(n).toLocaleString('ja-JP');
+const fmt = n => '';  // 展示会版：金額は一切表示しない
 const round2 = n => Math.round(n * 100) / 100;
 
 function getDims() {
@@ -1775,7 +1775,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り</div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-3</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=4" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=4';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
