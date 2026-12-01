@@ -850,8 +850,10 @@ body {
 }
 
 /* 展示会版：金額は非表示 */
-.card-price,.price-col,.checkbox-price,.wall-card-price,.stove-price,.estimate-row-price,.estimate-total-row,.estimate-total-price{display:none!important}
-.size-table th:last-child{display:none}
+body:not([data-ptype="jacuzzi"]):not([data-ptype="mera"]) :is(.card-price,.price-col,.checkbox-price,.wall-card-price,.stove-price,.estimate-row-price){display:none!important}
+body:not([data-ptype="jacuzzi"]):not([data-ptype="mera"]) .size-table th:last-child{display:none}
+/* 合計金額は全製品で非表示 */
+.estimate-total-row,.estimate-total-price{display:none!important}
 .estimate-note-expo{margin-top:12px;padding:12px;background:#F3F1EA;color:#2E2A26;font-size:14px;line-height:1.7;border-radius: 10px}
 #expo-req{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;overflow:auto;padding:16px}
 .expo-req-box{background:#fff;max-width:480px;margin:0 auto;padding:20px;border-radius:10px}
