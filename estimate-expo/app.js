@@ -733,7 +733,7 @@ function requestEstimate() {
 function renderFromHearingBanner() {
   if (!state.fromHearingRecord) return '';
   const r = state.fromHearingRecord;
-  return `<div style="background:#2D2D2D;color:#fff;padding:10px 16px;font-size:12px;letter-spacing:0.04em;display:flex;justify-content:space-between;align-items:center;">
+  return `<div style="background:#0E4A4F;color:#fff;padding:10px 16px;font-size:12px;letter-spacing:0.04em;display:flex;justify-content:space-between;align-items:center;">
     <span><strong>${r.会社名||''}</strong>　${r.担当者名||''} 様向け見積もり</span>
     <a href="../hearing/" style="color:#fff;text-decoration:underline;font-size:11px;">ヒアリングへ戻る</a>
   </div>`;
@@ -850,7 +850,7 @@ function renderHome() {
   return `
     <div class="home-wrap">
       <div class="home-title">展示会特別お見積り</div>
-      <div class="home-sub">ご希望の製品を選ぶと、全商品20％OFF（一部商品除く）の価格を表示します。<br>期限：2027年4月末まで</div>
+      <div class="home-sub">ご希望の製品を選んで、お見積りをご依頼ください。<br>展示会特典：全商品20％OFF（一部商品除く）／2027年4月末まで</div>
       <div class="product-cards">
         <div class="product-card" data-product="jacuzzi">
           ${imgWrap('blanc', 'product-card-img-wrap')}
@@ -1162,7 +1162,7 @@ function renderSauTile() {
         return `<div class="wall-card ${chk?'checked':''}" data-tile="${w.id}">
           <div class="wall-card-header">
             <div class="wall-card-name">${w.name}</div>
-            <div class="check-icon" style="border-radius:4px;border:2px solid ${chk?'#2D2D2D':'#CCC'};background:${chk?'#2D2D2D':'transparent'};color:#fff;display:flex;align-items:center;justify-content:center;width:20px;height:20px;">${chk?'✓':''}</div>
+            <div class="check-icon" style="border-radius:4px;border:2px solid ${chk?'#0E4A4F':'#CCC'};background:${chk?'#0E4A4F':'transparent'};color:#fff;display:flex;align-items:center;justify-content:center;width:20px;height:20px;">${chk?'✓':''}</div>
           </div>
           <div class="wall-card-area">${w.area.toFixed(2)} ㎡</div>
           <div class="wall-card-price">タイル追加: ${fmt(round2(w.area*TILE_PPM))}</div>
