@@ -1069,7 +1069,6 @@ function renderSauMaterial() {
           ${imgWrap('megurino_' + m.id, 'card-img-wrap')}
           <div class="card-name">${m.name}</div>
           <div class="card-price">${fmt(m.pricePerSqm)}/㎡</div>
-          <div class="card-sub" style="margin-top:6px">ベンチ ${fmt(m.benchPpm)}/m<br>背もたれ ${fmt(m.backrestPpm)}/m</div>
         </div>`).join('')}
     </div>`;
 }
@@ -1127,7 +1126,7 @@ function renderSauGlass() {
     <div class="step-title">ガラス面の設定</div>
     <div class="step-sub">ガラスを設置する壁面と種類を選択してください（任意）</div>
     ${renderNavBar('← 戻る', '次へ →', false)}
-    <div class="info-box">正面：${fa} ㎡　／　側面：${sa} ㎡<br>FIXガラス ${fmt(FIX_GLASS_PPM)}/㎡　ガラス扉 ${fmt(GLASS_DOOR_FIXED)}（固定）</div>
+    <div class="info-box">正面：${fa} ㎡　／　側面：${sa} ㎡</div>
     <div class="section-label">ガラス面の位置</div>
     <div class="radio-group">
       <label class="radio-btn ${gp==='none'?'checked':''}" data-gp="none">ガラスなし</label>
@@ -1151,7 +1150,7 @@ function renderSauTile() {
     <div class="info-box">木材壁面がありません。前のステップで設定を確認してください。</div>`;
   return `
     <div class="step-title">壁面タイル</div>
-    <div class="step-sub">タイルを貼る木材壁面を選択してください（任意）/ ${fmt(TILE_PPM)}/㎡</div>
+    <div class="step-sub">タイルを貼る木材壁面を選択してください（任意）</div>
     ${renderNavBar('← 戻る', '次へ →', false)}
     <div class="info-box">木材壁面にのみ追加可能です。複数面の選択ができます。</div>
     <div class="wall-grid">
@@ -1191,7 +1190,6 @@ function renderSauBench() {
           <input type="number" id="inp-bench" value="${bl}" min="0" step="100">
           <button class="spin-btn" data-spin="inp-bench" data-dir="1">＋</button>
         </div>
-        <div class="input-hint">${mat?fmt(benchPrice100):'-'}/100mm${bl&&mat?' → '+fmt(Math.round(parseFloat(bl)/1000*mat.benchPpm)):''}</div>
       </div>
     </div>` : '';
 
@@ -1203,7 +1201,6 @@ function renderSauBench() {
           <input type="number" id="inp-hinoki" value="${hl}" min="0" step="100">
           <button class="spin-btn" data-spin="inp-hinoki" data-dir="1">＋</button>
         </div>
-        <div class="input-hint">${fmt(hinokiPrice100)}/100mm${hl?' → '+fmt(Math.round(parseFloat(hl)/1000*HINOKI_PPM)):''}</div>
       </div>
     </div>` : '';
 
@@ -1239,7 +1236,6 @@ function renderSauBackrest() {
           <input type="number" id="inp-backrest" value="${brl}" min="0" step="100">
           <button class="spin-btn" data-spin="inp-backrest" data-dir="1">＋</button>
         </div>
-        <div class="input-hint">${mat?fmt(backrestPrice100):'-'}/100mm${brl&&mat?' → '+fmt(Math.round(parseFloat(brl)/1000*mat.backrestPpm)):''}</div>
       </div>
     </div>`;
 }
@@ -1251,11 +1247,11 @@ function renderSauRoof() {
     <div class="step-title">屋外防水屋根</div>
     <div class="step-sub">屋外設置の場合、防水屋根を追加できます（任意）</div>
     ${renderNavBar('← 戻る', '次へ →', false)}
-    <div class="info-box">W × D = ${area.toFixed(2)} ㎡ × ${fmt(ROOF_PPM)}/㎡ = ${fmt(area*ROOF_PPM)}</div>
+    <div class="info-box">W × D = ${area.toFixed(2)} ㎡</div>
     <div class="toggle-row ${state.sau.roofEnabled?'checked':''}" id="toggle-roof">
       <div class="toggle-row-left">
         <div class="toggle-row-name">屋外用防水屋根</div>
-        <div class="toggle-row-desc">${fmt(ROOF_PPM)}/㎡ × ${area.toFixed(2)} ㎡ = ${fmt(area*ROOF_PPM)}</div>
+        <div class="toggle-row-desc">屋根面積 ${area.toFixed(2)} ㎡</div>
       </div>
       <div class="toggle-pill"></div>
     </div>`;
