@@ -187,8 +187,8 @@ const SAU_STOVES = [
 ];
 
 const FUNC_OPTIONS = [
-  { name: '天井ファイバーライト', price: 65000 },
-  { name: '背面スリムライン',     price: 15000 },
+  { name: 'スタリウムライト（天井ファイバーライト）', price: 65000 },
+  { name: 'グロリウムライト（背面間接照明）',     price: 15000 },
 ];
 
 const SAU_ACCESSORIES = [
@@ -1788,7 +1788,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-4</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-5</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=4" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=4';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
