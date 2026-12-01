@@ -671,7 +671,7 @@ function getEstimateSummary() {
 }
 
 // 送信先：Google Apps Script ウェブアプリのURL（gas/expo_quote_receiver.gs をデプロイして貼り付け）
-const GAS_ENDPOINT = '';
+const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyJbg9IEqEWTzbEReLQgajHnmk3Aq95ppKDufrJzPJeLSgocrCGoMUgIPoSz-Zns94rHw/exec';
 
 function expoItemsText() {
   return state.savedEstimates.map((e, i) => `${i + 1}. ${e.label}`).join('\n');
