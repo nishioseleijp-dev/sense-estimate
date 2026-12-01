@@ -346,7 +346,6 @@ const SAU_STEPS = [
 const LOGS_STEPS = [
   { id: 'logs_size',     title: 'サイズ選択' },
   { id: 'logs_material', title: '材質選択' },
-  { id: 'logs_front',    title: '正面素材' },
   { id: 'estimate',      title: '見積もり結果' },
 ];
 
@@ -1786,7 +1785,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-9</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-10</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=4" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=4';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
