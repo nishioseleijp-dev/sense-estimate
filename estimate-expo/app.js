@@ -338,7 +338,7 @@ const SAU_STEPS = [
   { id: 'sau_dim',      title: '寸法入力' },
   { id: 'sau_mat',      title: '木材選択' },
   { id: 'sau_glass',    title: 'ガラス設定' },
-  { id: 'sau_func',     title: '機能オプション・壁面タイル' },
+  { id: 'sau_func',     title: '機能オプション・壁面天然タイル' },
   { id: 'sau_roof',     title: '屋外防水屋根' },
   { id: 'estimate',     title: '見積もり結果' },
 ];
@@ -550,7 +550,7 @@ function calcSaunaBreakdown() {
     const key = 'tile' + tw.id.charAt(0).toUpperCase() + tw.id.slice(1);
     if (sau[key]) {
       tileArea += tw.area;
-      tileDetails.push({ name: tw.name + 'タイル', area: tw.area, price: tw.area * TILE_PPM });
+      tileDetails.push({ name: tw.name + '天然タイル', area: tw.area, price: tw.area * TILE_PPM });
     }
   });
 
@@ -757,7 +757,7 @@ function saveCurrentEstimate() {
     if (bd.fixGlassArea > 0) wallRows.push(`<div class="estimate-row"><div class="estimate-row-label">FIXガラス<span class="estimate-row-detail">${round2(bd.fixGlassArea).toFixed(2)} ㎡</span></div><div class="estimate-row-price">${fmt(bd.fixGlassPrice)}</div></div>`);
     if (bd.doorCount > 0) wallRows.push(`<div class="estimate-row"><div class="estimate-row-label">ガラス扉<span class="estimate-row-detail">${bd.doorCount}枚</span></div><div class="estimate-row-price">${fmt(bd.doorPrice)}</div></div>`);
     s.push(`<div class="estimate-section-title">本体（壁面）</div>` + wallRows.join(''));
-    if (bd.tileDetails.length) s.push(`<div class="estimate-section-title">壁面タイル</div>` + bd.tileDetails.map(t => `<div class="estimate-row"><div class="estimate-row-label">${t.name}<span class="estimate-row-detail">${round2(t.area).toFixed(2)} ㎡</span></div><div class="estimate-row-price">${fmt(t.price)}</div></div>`).join(''));
+    if (bd.tileDetails.length) s.push(`<div class="estimate-section-title">壁面天然タイル</div>` + bd.tileDetails.map(t => `<div class="estimate-row"><div class="estimate-row-label">${t.name}<span class="estimate-row-detail">${round2(t.area).toFixed(2)} ㎡</span></div><div class="estimate-row-price">${fmt(t.price)}</div></div>`).join(''));
     const benchRows = [];
     if (bd.benchLen > 0) benchRows.push(`<div class="estimate-row"><div class="estimate-row-label">ベンチ（${bd.mat.name}）<span class="estimate-row-detail">${bd.benchLen} m</span></div><div class="estimate-row-price">${fmt(bd.benchPrice)}</div></div>`);
     if (bd.backrestLen > 0) benchRows.push(`<div class="estimate-row"><div class="estimate-row-label">背もたれ（${bd.mat.name}）<span class="estimate-row-detail">${bd.backrestLen} m</span></div><div class="estimate-row-price">${fmt(bd.backrestPrice)}</div></div>`);
@@ -1135,12 +1135,12 @@ function renderSauGlass() {
 function renderSauTile() {
   const walls = getWoodWallsForTile();
   if (!walls.length) return `
-    <div class="step-title">壁面タイル</div>
+    <div class="step-title">壁面天然タイル</div>
     <div class="step-sub">タイルを貼る面を選択してください（任意）</div>
     ${renderNavBar('← 戻る', '次へ →', false)}
     <div class="info-box">木材壁面がありません。前のステップで設定を確認してください。</div>`;
   return `
-    <div class="step-title">壁面タイル</div>
+    <div class="step-title">壁面天然タイル</div>
     <div class="step-sub">タイルを貼る木材壁面を選択してください（任意）</div>
     ${renderNavBar('← 戻る', '次へ →', false)}
     <div class="info-box">木材壁面にのみ追加可能です。複数面の選択ができます。</div>
@@ -1277,7 +1277,7 @@ function renderSauPowerBox() {
 function renderSauFuncOptions() {
   const walls = getWoodWallsForTile();
   const tileHtml = walls.length ? `
-    <div class="section-label" style="margin-top:20px">壁面タイル（貼る面を選択・複数可）</div>
+    <div class="section-label" style="margin-top:20px">壁面天然タイル（貼る面を選択・複数可）</div>
     <div class="wall-grid">
       ${walls.map(w => {
         const key = 'tile' + w.id.charAt(0).toUpperCase() + w.id.slice(1);
@@ -1595,7 +1595,7 @@ function renderEstimateSauna() {
     <div class="estimate-row-price">${fmt(bd.doorPrice)}</div></div>`);
   sections.push(`<div class="estimate-section-title">本体（壁面）</div>` + wallRows.join(''));
 
-  if (bd.tileDetails.length) sections.push(`<div class="estimate-section-title">壁面タイル</div>` +
+  if (bd.tileDetails.length) sections.push(`<div class="estimate-section-title">壁面天然タイル</div>` +
     bd.tileDetails.map(t => `<div class="estimate-row">
       <div class="estimate-row-label">${t.name}<span class="estimate-row-detail">${round2(t.area).toFixed(2)} ㎡</span></div>
       <div class="estimate-row-price">${fmt(t.price)}</div></div>`).join(''));
@@ -1788,7 +1788,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-6</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-7</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=4" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=4';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
