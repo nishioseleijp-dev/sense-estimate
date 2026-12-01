@@ -338,9 +338,8 @@ const SAU_STEPS = [
   { id: 'sau_dim',      title: '寸法入力' },
   { id: 'sau_mat',      title: '木材選択' },
   { id: 'sau_glass',    title: 'ガラス設定' },
-  { id: 'sau_tile',     title: '壁面タイル' },
   { id: 'sau_roof',     title: '屋外防水屋根' },
-  { id: 'sau_func',     title: '機能オプション' },
+  { id: 'sau_func',     title: '機能オプション・壁面タイル' },
   { id: 'estimate',     title: '見積もり結果' },
 ];
 
@@ -1276,6 +1275,21 @@ function renderSauPowerBox() {
 }
 
 function renderSauFuncOptions() {
+  const walls = getWoodWallsForTile();
+  const tileHtml = walls.length ? `
+    <div class="section-label" style="margin-top:20px">壁面タイル（貼る面を選択・複数可）</div>
+    <div class="wall-grid">
+      ${walls.map(w => {
+        const key = 'tile' + w.id.charAt(0).toUpperCase() + w.id.slice(1);
+        const chk = state.sau[key];
+        return `<div class="wall-card ${chk?'checked':''}" data-tile="${w.id}">
+          <div class="wall-card-header">
+            <div class="wall-card-name">${w.name}</div>
+            <div class="check-icon" style="border-radius:4px;border:2px solid ${chk?'#0E4A4F':'#CCC'};background:${chk?'#0E4A4F':'transparent'};color:#fff;display:flex;align-items:center;justify-content:center;width:20px;height:20px;">${chk?'✓':''}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>` : '';
   return `
     <div class="step-title">機能オプション</div>
     <div class="step-sub">追加したいオプションをお選びください（複数選択可）</div>
@@ -1286,7 +1300,8 @@ function renderSauFuncOptions() {
           <div class="checkbox-label"><div class="check-icon"></div>${o.name}</div>
           <div class="checkbox-price">${fmt(o.price)}</div>
         </div>`).join('')}
-    </div>`;
+    </div>
+    ${tileHtml}`;
 }
 
 function renderSauAccessories() {
@@ -1773,7 +1788,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-3</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-4</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=4" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=4';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
@@ -2005,7 +2020,7 @@ function attachEvents() {
     }));
   }
 
-  if (stepId === 'sau_tile') {
+  if (stepId === 'sau_func') {
     document.querySelectorAll('[data-tile]').forEach(el => el.addEventListener('click', () => {
       const id  = el.dataset.tile;
       const key = 'tile' + id.charAt(0).toUpperCase() + id.slice(1);
