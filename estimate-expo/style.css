@@ -848,3 +848,16 @@ body {
 @media (max-width: 400px) {
   .card-grid { grid-template-columns: 1fr; }
 }
+
+/* 展示会版：金額は非表示 */
+.card-price,.price-col,.checkbox-price,.wall-card-price,.stove-price,.estimate-row-price,.estimate-total-row,.estimate-total-price{display:none!important}
+.size-table th:last-child{display:none}
+.estimate-note-expo{margin-top:12px;padding:12px;background:#F3F1EA;color:#2E2A26;font-size:14px;line-height:1.7;border-radius:6px}
+#expo-req{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;overflow:auto;padding:16px}
+.expo-req-box{background:#fff;max-width:480px;margin:0 auto;padding:20px;border-radius:10px}
+.expo-req-box h2{font-size:20px;margin-bottom:10px}
+.expo-req-box label{display:block;font-size:14px;margin-top:10px}
+.expo-req-box input,.expo-req-box textarea{display:block;width:100%;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;margin-top:4px}
+.expo-req-items{background:#F3F1EA;padding:10px;border-radius:6px;font-size:14px}
+#rq-msg{color:#c00;font-size:14px;margin-top:8px}
+.expo-req-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}

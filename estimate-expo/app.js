@@ -670,15 +670,48 @@ function getEstimateSummary() {
   return { summary: labels, total };
 }
 
+// 送信先：Google Apps Script ウェブアプリのURL（gas/expo_quote_receiver.gs をデプロイして貼り付け）
+const GAS_ENDPOINT = '';
+
+function expoItemsText() {
+  return state.savedEstimates.map((e, i) => `${i + 1}. ${e.label}`).join('\n');
+}
+
 function requestEstimate() {
   if (state.productType && currentStepId() === 'estimate') saveCurrentEstimate();
   if (!state.savedEstimates.length) { alert('見積もり内容がありません'); return; }
-  const lines = state.savedEstimates.map((e, i) => `${i + 1}. ${e.label}\n   定価 ${fmt(e.subtotal)} → 展示会特別価格 ${fmt(e.total)}（税抜・20％OFF）`);
-  const total = state.savedEstimates.reduce((x, e) => x + e.total, 0);
-  const body = ['【展示会特別お見積り依頼】', '', '■ご希望の製品', ...lines, '', `合計（税抜）: ${fmt(total)}`, '',
-    '■お客様情報', '会社名・施設名：', 'お名前：', 'お電話番号：', 'ご返信先メールアドレス：', '設置予定の場所・時期：', 'ご相談内容：', '',
-    '※一部商品は20％OFFの対象外です。正式なお見積りは担当より改めてご連絡します。'].join('\n');
-  location.href = 'mailto:nishio@selei.co.jp?subject=' + encodeURIComponent('【展示会特別お見積り依頼】') + '&body=' + encodeURIComponent(body);
+  const ov = document.createElement('div');
+  ov.id = 'expo-req';
+  ov.innerHTML = `<div class="expo-req-box">
+    <h2>見積りのご依頼</h2>
+    <div class="expo-req-items">${expoItemsText().replace(/\n/g,'<br>')}</div>
+    <label>会社名・施設名<input id="rq-company"></label>
+    <label>お名前 <b>*</b><input id="rq-name"></label>
+    <label>メールアドレス <b>*</b><input id="rq-email" type="email"></label>
+    <label>電話番号<input id="rq-tel" type="tel"></label>
+    <label>設置予定の場所・時期<input id="rq-place"></label>
+    <label>ご相談内容<textarea id="rq-memo" rows="3"></textarea></label>
+    <div id="rq-msg"></div>
+    <div class="expo-req-btns"><button class="btn btn-secondary" id="rq-cancel">閉じる</button><button class="btn btn-primary" id="rq-send" style="background:#0E4A4F">送信する</button></div>
+  </div>`;
+  document.body.appendChild(ov);
+  document.getElementById('rq-cancel').onclick = () => ov.remove();
+  document.getElementById('rq-send').onclick = async () => {
+    const v = id => document.getElementById(id).value.trim();
+    const msg = document.getElementById('rq-msg');
+    if (!v('rq-name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('rq-email'))) { msg.textContent = 'お名前とメールアドレスを入力してください。'; return; }
+    const data = { company: v('rq-company'), name: v('rq-name'), email: v('rq-email'), tel: v('rq-tel'), place: v('rq-place'), memo: v('rq-memo'), items: expoItemsText() };
+    const btn = document.getElementById('rq-send'); btn.disabled = true; btn.textContent = '送信中…';
+    try {
+      if (!GAS_ENDPOINT) throw new Error('no endpoint');
+      await fetch(GAS_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      ov.querySelector('.expo-req-box').innerHTML = '<h2>送信しました</h2><p>ご依頼ありがとうございます。内容を確認のうえ、担当よりご連絡いたします。</p>';
+    } catch (e) {
+      const body = ['【展示会特別お見積り依頼】', '', '■ご希望の製品', data.items, '', '■お客様情報', '会社名・施設名：' + data.company, 'お名前：' + data.name, 'メール：' + data.email, '電話：' + data.tel, '設置予定：' + data.place, 'ご相談：' + data.memo].join('\n');
+      location.href = 'mailto:nishio@selei.co.jp?subject=' + encodeURIComponent('【展示会特別お見積り依頼】') + '&body=' + encodeURIComponent(body);
+      btn.disabled = false; btn.textContent = '送信する';
+    }
+  };
 }
 
 (function readHearingParam(){
@@ -783,23 +816,7 @@ function renderSavedEstimatesSummary() {
   if (!state.savedEstimates.length) return '';
   const SMALL_LOGO = 'max-height:80px;object-fit:contain;';
   return state.savedEstimates.map((e, i) => {
-    const discHtml = e.discountPct > 0
-      ? `<div class="estimate-row" style="border-top:1px solid #E8E8E8">
-           <div class="estimate-row-label">小計</div>
-           <div class="estimate-row-price">${fmt(e.subtotal)}</div>
-         </div>
-         <div class="estimate-row">
-           <div class="estimate-row-label" style="color:#CC4444">値引き（${e.discountPct}%）</div>
-           <div class="estimate-row-price" style="color:#CC4444">-${fmt(e.discountAmt)}</div>
-         </div>
-         <div class="estimate-total-row">
-           <div>合計（税抜）</div>
-           <div class="estimate-total-price">${fmt(e.total)}</div>
-         </div>`
-      : `<div class="estimate-total-row">
-           <div>合計（税抜）</div>
-           <div class="estimate-total-price">${fmt(e.total)}</div>
-         </div>`;
+    const discHtml = '';
     return `<div class="estimate-wrap">
       ${heroImg(e.heroKey, 'estimate-hero-img', SMALL_LOGO)}
       <div class="estimate-header">${e.headerText}</div>
@@ -814,44 +831,10 @@ function renderSavedEstimatesSummary() {
   }).join('');
 }
 
-function renderGrandTotal(currentTotal) {
-  if (!state.savedEstimates.length) return '';
-  const grand = state.savedEstimates.reduce((s, e) => s + e.total, 0) + currentTotal;
-  return `<div class="estimate-total-row" style="border-top:2px solid #333;margin-top:12px">
-    <div style="font-weight:700">総合計（税抜）</div>
-    <div class="estimate-total-price">${fmt(grand)}</div>
-  </div>`;
-}
+function renderGrandTotal(currentTotal) { return ''; }
 
 function renderDiscountRows(subtotal) {
-  const rate        = getDiscountRate();
-  const discountAmt = Math.round(subtotal * rate);
-  const afterDisc   = subtotal - discountAmt;
-
-  if (rate === 0) {
-    return `<div class="estimate-total-row">
-      <div>合計（税抜）</div>
-      <div class="estimate-total-price">${fmt(subtotal)}</div>
-    </div>`;
-  }
-
-  const pct = state.discount.type === 'custom'
-    ? parseFloat(state.discount.custom)
-    : parseInt(state.discount.type);
-
-  return `
-    <div class="estimate-row" style="border-top:1px solid #E8E8E8">
-      <div class="estimate-row-label">小計</div>
-      <div class="estimate-row-price">${fmt(subtotal)}</div>
-    </div>
-    <div class="estimate-row">
-      <div class="estimate-row-label" style="color:#CC4444">値引き（${pct}%）</div>
-      <div class="estimate-row-price" style="color:#CC4444">-${fmt(discountAmt)}</div>
-    </div>
-    <div class="estimate-total-row">
-      <div>合計（税抜）</div>
-      <div class="estimate-total-price">${fmt(afterDisc)}</div>
-    </div>`;
+  return `<div class="estimate-note-expo">展示会特別価格（全商品20％OFF・一部商品除く）で、担当よりお見積りをご案内します。</div>`;
 }
 
 // ============================================================
@@ -1584,7 +1567,7 @@ function renderEstimateJacuzzi() {
         ${sections.join('')}
         ${renderDiscountRows(bd.total)}
         ${renderGrandTotal(total_jac)}
-        <div class="estimate-note">※ 設置・配送費は別途お見積もりとなります。<br>※ 本見積もりは参考価格です。正式な金額は別途ご確認ください。</div>
+        <div class="estimate-note">※ 設置・配送費は別途お見積もりとなります。<br>※ 金額は担当より正式にご案内します。</div>
       </div>
     </div>
     ${renderEstimateFooter()}`;
@@ -1649,7 +1632,7 @@ function renderEstimateSauna() {
         ${sections.join('')}
         ${renderDiscountRows(bd.total)}
         ${renderGrandTotal(total_sau)}
-        <div class="estimate-note">※ 設置・配送費は別途お見積もりとなります。<br>※ 本見積もりは参考価格です。正式な金額は別途ご確認ください。</div>
+        <div class="estimate-note">※ 設置・配送費は別途お見積もりとなります。<br>※ 金額は担当より正式にご案内します。</div>
       </div>
     </div>
     ${renderEstimateFooter()}`;
@@ -1694,7 +1677,7 @@ function renderEstimateLogs() {
         ${sections.join('')}
         ${renderDiscountRows(bd.total)}
         ${renderGrandTotal(total_logs)}
-        <div class="estimate-note">※ 設置・配送費は別途お見積もりとなります。<br>※ 本見積もりは参考価格です。正式な金額は別途ご確認ください。</div>
+        <div class="estimate-note">※ 設置・配送費は別途お見積もりとなります。<br>※ 金額は担当より正式にご案内します。</div>
       </div>
     </div>
     ${renderEstimateFooter()}`;
@@ -1731,7 +1714,7 @@ function renderEstimateMera() {
         ${sections.join('')}
         ${renderDiscountRows(bd.total)}
         ${renderGrandTotal(total_mera)}
-        <div class="estimate-note">※ 設置・配送費は別途お見積もりとなります。<br>※ 本見積もりは参考価格です。正式な金額は別途ご確認ください。</div>
+        <div class="estimate-note">※ 設置・配送費は別途お見積もりとなります。<br>※ 金額は担当より正式にご案内します。</div>
       </div>
     </div>
     ${renderEstimateFooter()}`;
