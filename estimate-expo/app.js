@@ -704,7 +704,12 @@ function requestEstimate() {
     const btn = document.getElementById('rq-send'); btn.disabled = true; btn.textContent = '送信中…';
     try {
       if (!GAS_ENDPOINT) throw new Error('no endpoint');
-      await fetch(GAS_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      await new Promise((resolve, reject) => {
+        const img = new Image();
+        const t = setTimeout(resolve, 6000);
+        img.onload = img.onerror = () => { clearTimeout(t); resolve(); };
+        img.src = GAS_ENDPOINT + '?payload=' + encodeURIComponent(JSON.stringify(data)) + '&_=' + Date.now();
+      });
       ov.querySelector('.expo-req-box').innerHTML = '<h2>送信しました</h2><p>ご依頼ありがとうございます。内容を確認のうえ、担当よりご連絡いたします。</p>';
     } catch (e) {
       const body = ['【展示会特別お見積り依頼】', '', '■ご希望の製品', data.items, '', '■お客様情報', '会社名・施設名：' + data.company, 'お名前：' + data.name, 'メール：' + data.email, '電話：' + data.tel, '設置予定：' + data.place, 'ご相談：' + data.memo].join('\n');
