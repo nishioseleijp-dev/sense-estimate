@@ -1176,7 +1176,6 @@ function renderSauBench() {
   const defaultW = state.sau.w || '';
   // 初期値はWの寸法
   if (!state.sau.benchLength  && defaultW) state.sau.benchLength  = defaultW;
-  if (!state.sau.hinokiLength && defaultW) state.sau.hinokiLength = defaultW;
   const bl = state.sau.benchLength;
   const hl = state.sau.hinokiLength;
   const benchPrice100  = mat ? Math.round(mat.benchPpm / 10) : 0;
@@ -1211,7 +1210,6 @@ function renderSauBench() {
     <div class="section-label">ベンチ種別（どちらか一方）</div>
     <div class="radio-group">
       <label class="radio-btn ${bt==='normal'?'checked':''}" data-bench-type="normal">通常ベンチ（材質：${matName}）</label>
-      <label class="radio-btn ${bt==='hinoki'?'checked':''}" data-bench-type="hinoki">megurino 桧ベンチ</label>
     </div>
     ${normalInputHtml}
     ${hinokiInputHtml}`;
@@ -1380,7 +1378,7 @@ function renderLogsRoof() {
     <div class="toggle-row ${state.logs.roofEnabled?'checked':''}" id="toggle-logs-roof">
       <div class="toggle-row-left">
         <div class="toggle-row-name">防水屋根</div>
-        <div class="toggle-row-desc">${fmt(66000)}（固定）</div>
+        <div class="toggle-row-desc">屋外用の防水屋根</div>
       </div>
       <div class="toggle-pill"></div>
     </div>`;
