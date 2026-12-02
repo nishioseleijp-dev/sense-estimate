@@ -886,3 +886,7 @@ body{font-size:16px;line-height:1.8;font-weight:400;color:#2E2A26;background:#F3
 @media(max-width:600px){.nav-bar-inner>div{width:100%;justify-content:stretch!important}.nav-bar-inner>div .btn{flex:1 1 100%}.nav-bar-inner>.btn{width:100%}}
 .estimate-note-expo{margin:12px 0}
 .expo-req-box label b{color:#C0392B;margin-left:2px}
+
+/* top page: brand logo under photo */
+.product-card-logo-wrap{margin:-4px -24px 4px;overflow:hidden;text-align:center}
+.product-card-logo-wrap img{width:64%;height:auto;display:block;margin:-7% auto -7%}
