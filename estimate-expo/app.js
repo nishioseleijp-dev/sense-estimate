@@ -675,6 +675,10 @@ function requestEstimate() {
     <label>メールアドレス <b>*</b><input id="rq-email" type="email"></label>
     <label>電話番号 <b>*</b><input id="rq-tel" type="tel"></label>
     <label>設置予定住所 <b>*</b><input id="rq-address"></label>
+    <div class="rq-group"><div class="rq-group-title">事業者区分 <b>*</b></div><label class="rq-opt"><input type="radio" name="rq-biz" value="宿泊事業者様"><span>宿泊事業者様</span></label><label class="rq-opt"><input type="radio" name="rq-biz" value="デザイン・設計"><span>デザイン・設計</span></label><label class="rq-opt"><input type="radio" name="rq-biz" value="工事業者"><span>工事業者</span></label><label class="rq-opt"><input type="radio" name="rq-biz" value="その他の法人様"><span>その他の法人様</span></label><label class="rq-opt"><input type="radio" name="rq-biz" value="個人のお客様"><span>個人のお客様</span></label></div>
+    <label>台数（わかる範囲で）<input id="rq-units"></label>
+    <div class="rq-group"><div class="rq-group-title">導入の種類</div><label class="rq-opt"><input type="radio" name="rq-intro" value="新規導入"><span>新規導入</span></label><label class="rq-opt"><input type="radio" name="rq-intro" value="既存設備の入れ替え・リニューアル"><span>既存設備の入れ替え・リニューアル</span></label><label class="rq-opt"><input type="radio" name="rq-intro" value="未定"><span>未定</span></label></div>
+    <div class="rq-group"><div class="rq-group-title">導入の時期</div><label class="rq-opt"><input type="radio" name="rq-when" value="3か月以内"><span>3か月以内</span></label><label class="rq-opt"><input type="radio" name="rq-when" value="半年以内"><span>半年以内</span></label><label class="rq-opt"><input type="radio" name="rq-when" value="1年以内"><span>1年以内</span></label><label class="rq-opt"><input type="radio" name="rq-when" value="未定"><span>未定</span></label></div>
     <label>設置想定時期<input id="rq-period"></label>
     <label>ご相談内容<textarea id="rq-memo" rows="3"></textarea></label>
     <div id="rq-msg"></div>
@@ -684,10 +688,12 @@ function requestEstimate() {
   document.getElementById('rq-cancel').onclick = () => ov.remove();
   document.getElementById('rq-send').onclick = async () => {
     const v = id => document.getElementById(id).value.trim();
+    const radio = n => { const r = ov.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; };
     const msg = document.getElementById('rq-msg');
     if (!v('rq-company') || !v('rq-name') || !v('rq-tel') || !v('rq-address')) { msg.textContent = '会社名・施設名、担当者氏名、電話番号、設置予定住所を入力してください。'; return; }
+    if (!radio('rq-biz')) { msg.textContent = '事業者区分を選択してください。'; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('rq-email'))) { msg.textContent = 'メールアドレスを正しく入力してください。'; return; }
-    const data = { company: v('rq-company'), name: v('rq-name'), email: v('rq-email'), tel: v('rq-tel'), address: v('rq-address'), period: v('rq-period'), place: '住所：' + v('rq-address') + ' ／ 時期：' + v('rq-period'), memo: v('rq-memo'), items: expoItemsText() };
+    const data = { company: v('rq-company'), name: v('rq-name'), email: v('rq-email'), tel: v('rq-tel'), address: v('rq-address'), period: v('rq-period'), bizType: radio('rq-biz'), units: v('rq-units'), introType: radio('rq-intro'), introWhen: radio('rq-when'), place: '住所：' + v('rq-address') + ' ／ 時期：' + v('rq-period'), memo: v('rq-memo'), items: expoItemsText() };
     const btn = document.getElementById('rq-send'); btn.disabled = true; btn.textContent = '送信中…';
     try {
       if (!GAS_ENDPOINT) throw new Error('no endpoint');
@@ -699,7 +705,7 @@ function requestEstimate() {
       });
       ov.querySelector('.expo-req-box').innerHTML = '<h2>送信しました</h2><p>ご依頼ありがとうございます。内容を確認のうえ、担当よりご連絡いたします。</p>';
     } catch (e) {
-      const body = ['【展示会特別お見積り依頼】', '', '■ご希望の製品', data.items, '', '■お客様情報', '会社名・施設名：' + data.company, '担当者氏名：' + data.name, 'メール：' + data.email, '電話：' + data.tel, '設置予定住所：' + data.address, '設置想定時期：' + data.period, 'ご相談：' + data.memo].join('\n');
+      const body = ['【展示会特別お見積り依頼】', '', '■ご希望の製品', data.items, '', '■お客様情報', '会社名・施設名：' + data.company, '担当者氏名：' + data.name, 'メール：' + data.email, '電話：' + data.tel, '設置予定住所：' + data.address, '事業者区分：' + data.bizType, '台数：' + data.units, '導入の種類：' + data.introType, '導入の時期：' + data.introWhen, '設置想定時期：' + data.period, 'ご相談：' + data.memo].join('\n');
       location.href = 'mailto:nishio@selei.co.jp?subject=' + encodeURIComponent('【展示会特別お見積り依頼】') + '&body=' + encodeURIComponent(body);
       btn.disabled = false; btn.textContent = '送信する';
     }
@@ -1792,7 +1798,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-18</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-19</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=11" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=11';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}

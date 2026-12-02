@@ -904,3 +904,9 @@ body{font-size:16px;line-height:1.8;font-weight:400;color:#2E2A26;background:#F3
 .mera-group-grid .card-img-wrap{height:auto;max-height:none;padding:6px 0}
 /* estimate result page: no prices at all */
 body[data-step="estimate"] .estimate-row-price{display:none!important}
+
+.rq-group{margin-top:12px}
+.rq-group-title{font-size:14px}
+.rq-group-title b{color:#C0392B;margin-left:2px}
+.expo-req-box .rq-opt{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:15px;cursor:pointer}
+.expo-req-box .rq-opt input{display:inline-block;width:18px;height:18px;margin:0;padding:0;flex:0 0 auto;accent-color:#0E4A4F}
