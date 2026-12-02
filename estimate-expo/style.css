@@ -910,3 +910,6 @@ body[data-step="estimate"] .estimate-row-price{display:none!important}
 .rq-group-title b{color:#C0392B;margin-left:2px}
 .expo-req-box .rq-opt{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:15px;cursor:pointer}
 .expo-req-box .rq-opt input{display:inline-block;width:18px;height:18px;margin:0;padding:0;flex:0 0 auto;accent-color:#0E4A4F}
+
+.home-expo-logo{text-align:center;margin:0 auto 12px}
+.home-expo-logo img{display:block;margin:0 auto;width:100%;max-width:420px;height:auto}
