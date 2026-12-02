@@ -841,7 +841,7 @@ function renderHome() {
       <div class="home-sub">ご希望の製品を選んで、お見積りをご依頼ください。<br>展示会特典：全商品20％OFF（一部商品除く）／2027年4月末まで</div>
       <div class="product-cards">
         <div class="product-card" data-product="jacuzzi">
-          ${imgWrap('blanc', 'product-card-img-wrap')}
+          ${imgWrap('blanc_top', 'product-card-img-wrap')}
           <div class="product-card-type">ジャグジー</div>
           <div class="product-card-desc">4シリーズ展開<br>Clarte / Opaline / Horizon / Soleil</div>
         </div>
@@ -1787,7 +1787,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-11</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-1</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=4" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=4';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
