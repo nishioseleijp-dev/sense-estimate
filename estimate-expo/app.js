@@ -1741,6 +1741,7 @@ let _prevStepId = null;
 function render() {
   const app    = document.getElementById('app');
   document.body.setAttribute('data-ptype', state.productType || '');
+  document.body.setAttribute('data-step', currentStepId());
   const stepId = currentStepId();
   const steps  = currentSteps();
   const isStepChange = stepId !== _prevStepId;
@@ -1791,7 +1792,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-17</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-18</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=11" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=11';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}

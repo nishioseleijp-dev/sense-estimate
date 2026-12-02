@@ -902,3 +902,5 @@ body{font-size:16px;line-height:1.8;font-weight:400;color:#2E2A26;background:#F3
 .mera-group-grid .card-img-wrap img{width:100%;height:190px;object-fit:contain;display:block}
 @media (max-width:600px){.mera-group-grid .card-img-wrap img{height:130px}}
 .mera-group-grid .card-img-wrap{height:auto;max-height:none;padding:6px 0}
+/* estimate result page: no prices at all */
+body[data-step="estimate"] .estimate-row-price{display:none!important}
