@@ -842,25 +842,25 @@ function renderHome() {
       <div class="product-cards">
         <div class="product-card" data-product="jacuzzi">
           ${imgWrap('blanc_top', 'product-card-img-wrap')}
-          ${imgWrap('blanc', 'product-card-logo-wrap')}
+          ${imgWrap('blanc_logo', 'product-card-logo-wrap')}
           <div class="product-card-type">ジャグジー</div>
           <div class="product-card-desc">4シリーズ展開<br>Clarte / Opaline / Horizon / Soleil</div>
         </div>
         <div class="product-card" data-product="sauna">
           ${imgWrap('megurino_top', 'product-card-img-wrap')}
-          ${imgWrap('megurino', 'product-card-logo-wrap')}
+          ${imgWrap('megurino_logo', 'product-card-logo-wrap')}
           <div class="product-card-type">サウナ</div>
           <div class="product-card-desc">オーダーメイド仕様<br>パイン / ヘムロック / レッドシダー</div>
         </div>
         <div class="product-card" data-product="logs">
           ${imgWrap('logs_top', 'product-card-img-wrap')}
-          ${imgWrap('logs', 'product-card-logo-wrap')}
+          ${imgWrap('logs_logo', 'product-card-logo-wrap')}
           <div class="product-card-type">バレルサウナ</div>
           <div class="product-card-desc">サイズ一式価格<br>スプルス / ヘムロック / レッドシダー</div>
         </div>
         <div class="product-card" data-product="mera">
           ${imgWrap('mera_top', 'product-card-img-wrap')}
-          ${imgWrap('mera', 'product-card-logo-wrap')}
+          ${imgWrap('mera_logo', 'product-card-logo-wrap')}
           <div class="product-card-type">ガス暖炉</div>
           <div class="product-card-desc">3シリーズ展開<br>サーキュラー / カレ / レクタングル</div>
         </div>
@@ -1791,7 +1791,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-5</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-6</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=4" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=4';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
