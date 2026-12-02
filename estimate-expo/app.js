@@ -671,11 +671,12 @@ function requestEstimate() {
   ov.innerHTML = `<div class="expo-req-box">
     <h2>見積りのご依頼</h2>
     <div class="expo-req-items">${expoItemsText().replace(/\n/g,'<br>')}</div>
-    <label>会社名・施設名<input id="rq-company"></label>
-    <label>お名前 <b>*</b><input id="rq-name"></label>
+    <label>会社名・施設名 <b>*</b><input id="rq-company"></label>
+    <label>担当者氏名 <b>*</b><input id="rq-name"></label>
     <label>メールアドレス <b>*</b><input id="rq-email" type="email"></label>
-    <label>電話番号<input id="rq-tel" type="tel"></label>
-    <label>設置予定の場所・時期<input id="rq-place"></label>
+    <label>電話番号 <b>*</b><input id="rq-tel" type="tel"></label>
+    <label>設置予定住所 <b>*</b><input id="rq-address"></label>
+    <label>設置想定時期<input id="rq-period"></label>
     <label>ご相談内容<textarea id="rq-memo" rows="3"></textarea></label>
     <div id="rq-msg"></div>
     <div class="expo-req-btns"><button class="btn btn-secondary" id="rq-cancel">閉じる</button><button class="btn btn-primary" id="rq-send" style="background:#0E4A4F">送信する</button></div>
@@ -685,8 +686,9 @@ function requestEstimate() {
   document.getElementById('rq-send').onclick = async () => {
     const v = id => document.getElementById(id).value.trim();
     const msg = document.getElementById('rq-msg');
-    if (!v('rq-name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('rq-email'))) { msg.textContent = 'お名前とメールアドレスを入力してください。'; return; }
-    const data = { company: v('rq-company'), name: v('rq-name'), email: v('rq-email'), tel: v('rq-tel'), place: v('rq-place'), memo: v('rq-memo'), items: expoItemsText() };
+    if (!v('rq-company') || !v('rq-name') || !v('rq-tel') || !v('rq-address')) { msg.textContent = '会社名・施設名、担当者氏名、電話番号、設置予定住所を入力してください。'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('rq-email'))) { msg.textContent = 'メールアドレスを正しく入力してください。'; return; }
+    const data = { company: v('rq-company'), name: v('rq-name'), email: v('rq-email'), tel: v('rq-tel'), address: v('rq-address'), period: v('rq-period'), place: '住所：' + v('rq-address') + ' ／ 時期：' + v('rq-period'), memo: v('rq-memo'), items: expoItemsText() };
     const btn = document.getElementById('rq-send'); btn.disabled = true; btn.textContent = '送信中…';
     try {
       if (!GAS_ENDPOINT) throw new Error('no endpoint');
@@ -698,7 +700,7 @@ function requestEstimate() {
       });
       ov.querySelector('.expo-req-box').innerHTML = '<h2>送信しました</h2><p>ご依頼ありがとうございます。内容を確認のうえ、担当よりご連絡いたします。</p>';
     } catch (e) {
-      const body = ['【展示会特別お見積り依頼】', '', '■ご希望の製品', data.items, '', '■お客様情報', '会社名・施設名：' + data.company, 'お名前：' + data.name, 'メール：' + data.email, '電話：' + data.tel, '設置予定：' + data.place, 'ご相談：' + data.memo].join('\n');
+      const body = ['【展示会特別お見積り依頼】', '', '■ご希望の製品', data.items, '', '■お客様情報', '会社名・施設名：' + data.company, '担当者氏名：' + data.name, 'メール：' + data.email, '電話：' + data.tel, '設置予定住所：' + data.address, '設置想定時期：' + data.period, 'ご相談：' + data.memo].join('\n');
       location.href = 'mailto:nishio@selei.co.jp?subject=' + encodeURIComponent('【展示会特別お見積り依頼】') + '&body=' + encodeURIComponent(body);
       btn.disabled = false; btn.textContent = '送信する';
     }
@@ -1785,7 +1787,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-10</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1201-11</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=4" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=4';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
