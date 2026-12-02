@@ -670,8 +670,12 @@ function expoDetailLines(html) {
   return lines;
 }
 
+function expoItemText(e, i) {
+  return [`${i + 1}. ${e.label}`].concat(expoDetailLines(e.sectionsHtml)).join('\n');
+}
+
 function expoItemsText() {
-  return state.savedEstimates.map((e, i) => [`${i + 1}. ${e.label}`].concat(expoDetailLines(e.sectionsHtml)).join('\n')).join('\n\n');
+  return state.savedEstimates.map((e, i) => expoItemText(e, i)).join('\n\n');
 }
 
 function requestEstimate() {
@@ -704,16 +708,14 @@ function requestEstimate() {
     if (!v('rq-company') || !v('rq-name') || !v('rq-tel') || !v('rq-address')) { msg.textContent = '会社名・施設名、担当者氏名、電話番号、設置予定住所を入力してください。'; return; }
     if (!radio('rq-biz')) { msg.textContent = '事業者区分を選択してください。'; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('rq-email'))) { msg.textContent = 'メールアドレスを正しく入力してください。'; return; }
-    const data = { company: v('rq-company'), name: v('rq-name'), email: v('rq-email'), tel: v('rq-tel'), address: v('rq-address'), period: '', bizType: radio('rq-biz'), units: v('rq-units'), introType: radio('rq-intro'), introWhen: radio('rq-when'), place: '住所：' + v('rq-address'), memo: v('rq-memo'), items: expoItemsText() };
+    const data = { company: v('rq-company'), name: v('rq-name'), email: v('rq-email'), tel: v('rq-tel'), address: v('rq-address'), period: '', bizType: radio('rq-biz'), units: v('rq-units'), introType: radio('rq-intro'), introWhen: radio('rq-when'), place: '住所：' + v('rq-address'), memo: v('rq-memo'), items: expoItemsText(), itemList: state.savedEstimates.map((e, i) => expoItemText(e, i)) };
     const btn = document.getElementById('rq-send'); btn.disabled = true; btn.textContent = '送信中…';
     try {
       if (!GAS_ENDPOINT) throw new Error('no endpoint');
-      await new Promise((resolve, reject) => {
-        const img = new Image();
-        const t = setTimeout(resolve, 6000);
-        img.onload = img.onerror = () => { clearTimeout(t); resolve(); };
-        img.src = GAS_ENDPOINT + '?payload=' + encodeURIComponent(JSON.stringify(data)) + '&_=' + Date.now();
-      });
+      await Promise.race([
+        fetch(GAS_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) }),
+        new Promise(resolve => setTimeout(resolve, 8000))
+      ]);
       ov.querySelector('.expo-req-box').innerHTML = '<h2>送信しました</h2><p>ご依頼ありがとうございます。内容を確認のうえ、担当よりご連絡いたします。</p>';
     } catch (e) {
       const body = ['【展示会特別お見積り依頼】', '', '■ご希望の製品', data.items, '', '■お客様情報', '会社名・施設名：' + data.company, '担当者氏名：' + data.name, 'メール：' + data.email, '電話：' + data.tel, '設置予定住所：' + data.address, '事業者区分：' + data.bizType, '台数：' + data.units, '導入の種類：' + data.introType, '導入の時期：' + data.introWhen, 'ご相談：' + data.memo].join('\n');
@@ -1810,7 +1812,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-22</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-23</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=11" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=11';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}

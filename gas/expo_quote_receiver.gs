@@ -31,6 +31,6 @@ function doPost(e) {
   GmailApp.sendEmail(NOTIFY_TO, "【展示会特別お見積り依頼】" + d.name + " 様", body, { replyTo: d.email });
   GmailApp.sendEmail(d.email, "【SENSE Product Company】お見積りのご依頼を受け付けました",
     d.name + " 様\n\nこのたびはお見積りをご依頼いただき、ありがとうございます。\n内容を確認のうえ、担当よりご連絡いたします。\n\n■ご依頼内容\n" + d.items +
-    "\n\nSENSE Product Company\n株式会社セレクトイノベーション\nTEL 0798-52-8188 / nishio@selei.co.jp");
+    "\n\nSENSE Product Company\n株式会社セレクトイノベーション\nTEL 0798-24-7949 / nishio@selei.co.jp");
   return ContentService.createTextOutput("ok");
 }
