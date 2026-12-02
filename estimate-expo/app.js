@@ -846,7 +846,7 @@ function renderHome() {
           <div class="product-card-desc">4シリーズ展開<br>Clarte / Opaline / Horizon / Soleil</div>
         </div>
         <div class="product-card" data-product="sauna">
-          ${imgWrap('megurino', 'product-card-img-wrap')}
+          ${imgWrap('megurino_top', 'product-card-img-wrap')}
           <div class="product-card-type">サウナ</div>
           <div class="product-card-desc">オーダーメイド仕様<br>パイン / ヘムロック / レッドシダー</div>
         </div>
@@ -1787,7 +1787,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-1</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-2</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=4" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=4';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
