@@ -769,6 +769,7 @@ function saveCurrentEstimate() {
     label = `megurino サウナ — ${bd.mat.name}`;
     heroKey = 'megurino'; headerText = '簡易見積もり — megurino サウナ'; subtotal = bd.total;
     const s = [];
+    s.push(`<div class="estimate-section-title">サイズ</div><div class="estimate-row"><div class="estimate-row-label">幅 ${state.sau.w} mm × 奥行き ${state.sau.d} mm × 高さ ${state.sau.h} mm</div><div class="estimate-row-price"></div></div>`);
     const wallRows = [`<div class="estimate-row"><div class="estimate-row-label">木材壁面（${bd.mat.name}）<span class="estimate-row-detail">${round2(bd.woodArea).toFixed(2)} ㎡</span></div><div class="estimate-row-price">${fmt(bd.woodPrice)}</div></div>`];
     if (bd.fixGlassArea > 0) wallRows.push(`<div class="estimate-row"><div class="estimate-row-label">FIXガラス<span class="estimate-row-detail">${round2(bd.fixGlassArea).toFixed(2)} ㎡</span></div><div class="estimate-row-price">${fmt(bd.fixGlassPrice)}</div></div>`);
     if (bd.doorCount > 0) wallRows.push(`<div class="estimate-row"><div class="estimate-row-label">ガラス扉<span class="estimate-row-detail">${bd.doorCount}枚</span></div><div class="estimate-row-price">${fmt(bd.doorPrice)}</div></div>`);
@@ -1812,7 +1813,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-23</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-24</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=11" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=11';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
