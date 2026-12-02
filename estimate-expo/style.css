@@ -898,3 +898,7 @@ body{font-size:16px;line-height:1.8;font-weight:400;color:#2E2A26;background:#F3
 .mera-group-grid{margin-top:0;border-top:2px solid #0E4A4F;padding-top:16px}
 .card-grid.two-col.mera-group-grid{grid-template-columns:repeat(2,1fr)}
 @media (max-width:600px){.mera-group-grid{gap:10px}.mera-group-grid .card-name{font-size:14px}.mera-group-grid .card-sub{font-size:12px}.mera-group-grid .card-price{font-size:14px}}
+.mera-group-grid .card-img-wrap{background:#fff}
+.mera-group-grid .card-img-wrap img{width:100%;height:190px;object-fit:contain;display:block}
+@media (max-width:600px){.mera-group-grid .card-img-wrap img{height:130px}}
+.mera-group-grid .card-img-wrap{height:auto;max-height:none;padding:6px 0}
