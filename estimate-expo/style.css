@@ -891,3 +891,4 @@ body{font-size:16px;line-height:1.8;font-weight:400;color:#2E2A26;background:#F3
 .product-card-logo-wrap{margin:0 0 8px;text-align:center;overflow:visible}
 .product-card-logo-wrap img{width:auto;max-width:60%;max-height:44px;height:auto;display:block;margin:0 auto}
 .product-card[data-product="jacuzzi"] .product-card-img-wrap img{aspect-ratio:1535/1024;object-fit:cover;object-position:58% 50%}
+.product-card[data-product="mera"] .product-card-img-wrap img{aspect-ratio:1527/1030;object-fit:cover;object-position:50% 50%}
