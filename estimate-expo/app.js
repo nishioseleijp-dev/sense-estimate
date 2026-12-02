@@ -438,13 +438,13 @@ function getDiscountRate() {
   return 0;
 }
 
-const IMG_V = '?v=5';
+const IMG_V = '?v=6';
 function imgWrap(filename, wrapClass) {
-  return `<div class="${wrapClass}"><img src="images/${filename}.jpg.jpg?v=5" alt="" onerror="this.src='images/${filename}.jpg.jpeg?v=5';this.onerror=function(){this.src='images/${filename}.jpg.png?v=5';this.onerror=function(){this.src='images/${filename}.jpg?v=5';this.onerror=function(){this.parentElement.style.display='none';}}}"></div>`;
+  return `<div class="${wrapClass}"><img src="images/${filename}.jpg.jpg?v=6" alt="" onerror="this.src='images/${filename}.jpg.jpeg?v=6';this.onerror=function(){this.src='images/${filename}.jpg.png?v=6';this.onerror=function(){this.src='images/${filename}.jpg?v=6';this.onerror=function(){this.parentElement.style.display='none';}}}"></div>`;
 }
 function heroImg(filename, cssClass, style) {
   const styleAttr = style ? ` style="${style}"` : '';
-  return `<img class="${cssClass}"${styleAttr} src="images/${filename}.jpg.jpg?v=5" alt="" onerror="this.src='images/${filename}.jpg.jpeg?v=5';this.onerror=function(){this.src='images/${filename}.jpg.png?v=5';this.onerror=function(){this.src='images/${filename}.jpg?v=5';this.onerror=function(){this.style.display='none';}}}">`;
+  return `<img class="${cssClass}"${styleAttr} src="images/${filename}.jpg.jpg?v=6" alt="" onerror="this.src='images/${filename}.jpg.jpeg?v=6';this.onerror=function(){this.src='images/${filename}.jpg.png?v=6';this.onerror=function(){this.src='images/${filename}.jpg?v=6';this.onerror=function(){this.style.display='none';}}}">`;
 }
 
 function isDiscountValid() {
@@ -881,7 +881,7 @@ function renderJacSeries() {
       ${BLANC_SERIES.map((s, i) => {
         const sel = state.jac.seriesIdx === i ? 'selected' : '';
         return `<div class="card-series-overlay ${sel}" data-idx="${i}">
-          <img class="card-series-overlay-img" src="images/blanc_${s.id}.jpg.jpg?v=5" alt="" onerror="this.src='images/blanc_${s.id}.jpg.jpeg?v=5';this.onerror=function(){this.src='images/blanc_${s.id}.jpg.png?v=5';this.onerror=function(){this.src='images/blanc_${s.id}.jpg?v=5';this.onerror=function(){this.style.display='none';}};}">
+          <img class="card-series-overlay-img" src="images/blanc_${s.id}.jpg.jpg?v=6" alt="" onerror="this.src='images/blanc_${s.id}.jpg.jpeg?v=6';this.onerror=function(){this.src='images/blanc_${s.id}.jpg.png?v=6';this.onerror=function(){this.src='images/blanc_${s.id}.jpg?v=6';this.onerror=function(){this.style.display='none';}};}">
           <div class="card-series-overlay-body">
             <div class="card-series-overlay-name">${s.name}</div>
             <div class="card-series-overlay-sub">${s.nameJa}</div>
@@ -1791,8 +1791,8 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-9</span></div>
-      <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=5" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=5';this.onerror=function(){this.style.display='none';}"></a>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-10</span></div>
+      <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=6" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=6';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
     ${progressBar}
