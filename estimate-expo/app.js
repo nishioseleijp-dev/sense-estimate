@@ -658,8 +658,20 @@ function getEstimateSummary() {
 // 送信先：Google Apps Script ウェブアプリのURL（gas/expo_quote_receiver.gs をデプロイして貼り付け）
 const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyJbg9IEqEWTzbEReLQgajHnmk3Aq95ppKDufrJzPJeLSgocrCGoMUgIPoSz-Zns94rHw/exec';
 
+function expoDetailLines(html) {
+  const d = document.createElement('div'); d.innerHTML = html || '';
+  const lines = []; let sec = '';
+  d.querySelectorAll('.estimate-section-title, .estimate-row').forEach(el => {
+    if (el.classList.contains('estimate-section-title')) { sec = el.textContent.replace(/\s+/g, ' ').trim(); return; }
+    const lab = el.querySelector('.estimate-row-label'); if (!lab) return;
+    const t = lab.textContent.replace(/\s+/g, ' ').trim();
+    if (t) lines.push('　・' + (sec ? sec + '：' : '') + t);
+  });
+  return lines;
+}
+
 function expoItemsText() {
-  return state.savedEstimates.map((e, i) => `${i + 1}. ${e.label}`).join('\n');
+  return state.savedEstimates.map((e, i) => [`${i + 1}. ${e.label}`].concat(expoDetailLines(e.sectionsHtml)).join('\n')).join('\n\n');
 }
 
 function requestEstimate() {
@@ -1798,7 +1810,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-21</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-22</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=11" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=11';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
