@@ -1425,23 +1425,24 @@ function renderLogsAccessories() {
 // ============================================================
 
 function renderMeraSeries() {
-  const cards = [];
-  MERA_SERIES.forEach((s, si) => s.models.forEach((m, mi) => {
-    const sel = state.mera.seriesIdx === si && state.mera.modelIdx === mi;
-    cards.push(`<div class="card ${sel ? 'selected' : ''}" data-ms="${si}" data-mm="${mi}">
+  const groups = MERA_SERIES.map((s, si) => `
+    <div class="mera-group-tab">${s.name}</div>
+    <div class="card-grid two-col mera-group-grid">
+      ${s.models.map((m, mi) => {
+        const sel = state.mera.seriesIdx === si && state.mera.modelIdx === mi;
+        return `<div class="card ${sel ? 'selected' : ''}" data-ms="${si}" data-mm="${mi}">
           ${m.img ? imgWrap(m.img, 'card-img-wrap') : ''}
           <div class="card-name">${m.name}</div>
-          <div class="card-sub">${s.name}／${m.size}</div>
+          <div class="card-sub">${m.size}</div>
           <div class="card-price">${fmt(m.price)}</div>
-        </div>`);
-  }));
+        </div>`;
+      }).join('')}
+    </div>`).join('');
   return `
     <div class="step-title">モデルを選択</div>
     <div class="step-sub">mera（メラ）ガス暖炉のモデルをお選びください</div>
     ${renderNavBar('← トップへ戻る', '次へ →', state.mera.modelIdx === null)}
-    <div class="card-grid three-col">
-      ${cards.join('')}
-    </div>`;
+    ${groups}`;
 }
 
 function renderMeraModel() {
@@ -1790,7 +1791,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-15</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-16</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=10" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=10';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}

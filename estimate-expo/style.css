@@ -892,3 +892,9 @@ body{font-size:16px;line-height:1.8;font-weight:400;color:#2E2A26;background:#F3
 .product-card-logo-wrap img{width:auto;max-width:60%;max-height:44px;height:auto;display:block;margin:0 auto}
 .product-card[data-product="jacuzzi"] .product-card-img-wrap img{aspect-ratio:1535/1024;object-fit:cover;object-position:58% 50%}
 .product-card[data-product="mera"] .product-card-img-wrap img{aspect-ratio:1527/1030;object-fit:cover;object-position:50% 50%}
+
+/* mera: grouped by series */
+.mera-group-tab{display:inline-block;margin:28px 0 12px;padding:8px 22px;background:#0E4A4F;color:#fff;font-size:16px;font-weight:700;border-radius:8px 8px 0 0;letter-spacing:.05em}
+.mera-group-grid{margin-top:0;border-top:2px solid #0E4A4F;padding-top:16px}
+.card-grid.two-col.mera-group-grid{grid-template-columns:repeat(2,1fr)}
+@media (max-width:600px){.mera-group-grid{gap:10px}.mera-group-grid .card-name{font-size:14px}.mera-group-grid .card-sub{font-size:12px}.mera-group-grid .card-price{font-size:14px}}
