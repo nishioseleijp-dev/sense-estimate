@@ -350,8 +350,7 @@ const LOGS_STEPS = [
 ];
 
 const MERA_STEPS = [
-  { id: 'mera_series', title: 'シリーズ選択' },
-  { id: 'mera_model',  title: 'モデル選択' },
+  { id: 'mera_series', title: 'モデル選択' },
   { id: 'mera_covers', title: 'カバー選択' },
   { id: 'estimate',    title: '見積もり結果' },
 ];
@@ -1426,22 +1425,22 @@ function renderLogsAccessories() {
 // ============================================================
 
 function renderMeraSeries() {
+  const cards = [];
+  MERA_SERIES.forEach((s, si) => s.models.forEach((m, mi) => {
+    const sel = state.mera.seriesIdx === si && state.mera.modelIdx === mi;
+    cards.push(`<div class="card ${sel ? 'selected' : ''}" data-ms="${si}" data-mm="${mi}">
+          ${m.img ? imgWrap(m.img, 'card-img-wrap') : ''}
+          <div class="card-name">${m.name}</div>
+          <div class="card-sub">${s.name}／${m.size}</div>
+          <div class="card-price">${fmt(m.price)}</div>
+        </div>`);
+  }));
   return `
-    <div class="step-title">シリーズを選択</div>
-    <div class="step-sub">mera（メラ）ガス暖炉のシリーズをお選びください</div>
-    ${renderNavBar('← トップへ戻る', '次へ →', state.mera.seriesIdx === null)}
+    <div class="step-title">モデルを選択</div>
+    <div class="step-sub">mera（メラ）ガス暖炉のモデルをお選びください</div>
+    ${renderNavBar('← トップへ戻る', '次へ →', state.mera.modelIdx === null)}
     <div class="card-grid three-col">
-      ${MERA_SERIES.map((s, i) => {
-        const min = Math.min(...s.models.map(m => m.price));
-        const max = Math.max(...s.models.map(m => m.price));
-        const pr  = min === max ? fmt(min) : `${fmt(min)} 〜 ${fmt(max)}`;
-        return `<div class="card ${state.mera.seriesIdx===i?'selected':''}" data-idx="${i}">
-          ${imgWrap('mera_' + s.id, 'card-img-wrap')}
-          <div class="card-name">${s.name}</div>
-          <div class="card-sub">${s.models.length}モデル展開</div>
-          <div class="card-price">${pr}</div>
-        </div>`;
-      }).join('')}
+      ${cards.join('')}
     </div>`;
 }
 
@@ -1791,7 +1790,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-14</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-15</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=10" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=10';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
@@ -2154,24 +2153,12 @@ function attachEvents() {
 
   // ---- mera ----
   if (stepId === 'mera_series') {
-    document.querySelectorAll('[data-idx]').forEach(el => el.addEventListener('click', () => {
-      const idx = parseInt(el.dataset.idx);
-      if (state.mera.seriesIdx !== idx) {
-        state.mera.seriesIdx = idx;
-        state.mera.modelIdx  = null;
+    document.querySelectorAll('[data-ms]').forEach(el => el.addEventListener('click', () => {
+      const si = parseInt(el.dataset.ms), mi = parseInt(el.dataset.mm);
+      if (state.mera.seriesIdx !== si || state.mera.modelIdx !== mi) {
+        state.mera.seriesIdx = si;
+        state.mera.modelIdx  = mi;
         state.mera.windCover = false;
-        state.mera.stainlessCover = false;
-      }
-      advanceAfterSelect(el);
-    }));
-  }
-
-  if (stepId === 'mera_model') {
-    document.querySelectorAll('[data-idx]').forEach(el => el.addEventListener('click', () => {
-      const idx = parseInt(el.dataset.idx);
-      if (state.mera.modelIdx !== idx) {
-        state.mera.modelIdx       = idx;
-        state.mera.windCover      = false;
         state.mera.stainlessCover = false;
       }
       advanceAfterSelect(el);
