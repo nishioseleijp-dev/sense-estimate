@@ -656,7 +656,13 @@ function getEstimateSummary() {
 }
 
 // 送信先：Google Apps Script ウェブアプリのURL（gas/expo_quote_receiver.gs をデプロイして貼り付け）
-const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyJbg9IEqEWTzbEReLQgajHnmk3Aq95ppKDufrJzPJeLSgocrCGoMUgIPoSz-Zns94rHw/exec';
+// 送信先：通常は西尾、URLに ?u=inoue が付いている場合は井上（受付シート・通知先が別）
+const EXPO_USER = (new URLSearchParams(location.search).get('u') || '').toLowerCase();
+const EXPO_INOUE = EXPO_USER === 'inoue';
+const GAS_ENDPOINT = EXPO_INOUE
+  ? 'https://script.google.com/macros/s/AKfycbzZgmALhVzxdB7qVdt4jaP9jDz_DML35v_0Iufg4Rv2-MPlKIgQQx6eS-9yW7SEf5J1/exec'
+  : 'https://script.google.com/macros/s/AKfycbyJbg9IEqEWTzbEReLQgajHnmk3Aq95ppKDufrJzPJeLSgocrCGoMUgIPoSz-Zns94rHw/exec';
+const EXPO_CONTACT = EXPO_INOUE ? 'inoue.t@selei.co.jp' : 'nishio@selei.co.jp';
 
 function expoDetailLines(html) {
   const d = document.createElement('div'); d.innerHTML = html || '';
@@ -719,7 +725,7 @@ function requestEstimate() {
       ov.querySelector('.expo-req-box').innerHTML = '<h2>送信しました</h2><p>ご依頼ありがとうございます。内容を確認のうえ、担当よりご連絡いたします。</p>';
     } catch (e) {
       const body = ['【展示会特別お見積り依頼】', '', '■ご希望の製品', data.items, '', '■お客様情報', '会社名・施設名：' + data.company, '担当者氏名：' + data.name, 'メール：' + data.email, '電話：' + data.tel, '設置予定住所：' + data.address, '事業者区分：' + data.bizType, '台数：' + data.units, '導入の種類：' + data.introType, '導入の時期：' + data.introWhen, 'ご相談：' + data.memo].join('\n');
-      location.href = 'mailto:nishio@selei.co.jp?subject=' + encodeURIComponent('【展示会特別お見積り依頼】') + '&body=' + encodeURIComponent(body);
+      location.href = 'mailto:' + EXPO_CONTACT + '?subject=' + encodeURIComponent('【展示会特別お見積り依頼】') + '&body=' + encodeURIComponent(body);
       btn.disabled = false; btn.textContent = '送信する';
     }
   };
@@ -1813,7 +1819,7 @@ function render() {
   app.innerHTML = `
     <div class="header">
       <span></span>
-      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1202-24</span></div>
+      <div class="header-logo">展示会特別お見積り <span style="font-size:11px;font-weight:400;opacity:.7">v1203-01</span></div>
       <a href="./" style="display:block;line-height:0;"><img class="header-logo-img" src="images/sense_logo.jpg.png.png?v=11" alt="SENSE Product Company — ホームへ" onerror="this.src='images/sense_logo.jpg.png?v=11';this.onerror=function(){this.style.display='none';}"></a>
     </div>
     ${renderFromHearingBanner()}
