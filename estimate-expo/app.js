@@ -2288,3 +2288,15 @@ function resetState() {
 // ============================================================
 
 render();
+
+// ============================================================
+// アクセスカウント（失敗しても他の機能に影響しないよう完全に独立）
+// ============================================================
+(function () {
+  try {
+    if (!GAS_ENDPOINT) return;
+    var key = 'expo_hit_counted';
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+    fetch(GAS_ENDPOINT + '?ping=1', { method: 'GET', mode: 'no-cors' }).catch(function () {});
+  } catch (e) {}
+})();
